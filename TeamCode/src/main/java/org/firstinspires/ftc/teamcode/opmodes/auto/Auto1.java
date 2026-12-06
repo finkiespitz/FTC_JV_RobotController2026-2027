@@ -28,8 +28,8 @@ import org.firstinspires.ftc.teamcode.common.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.common.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.common.tuning.Localization;
 
-@Autonomous(name = "Auto Red1", group = "Autonomous")
-public class AutoRed extends LinearOpMode {
+@Autonomous(name = "Auto1 Blue1", group = "Autonomous")
+public class Auto1 extends LinearOpMode {
     private Localization Localization;
     private Follower follower;
     public Turret Turret;
@@ -38,13 +38,13 @@ public class AutoRed extends LinearOpMode {
     public FlyWheel FlyWheel;
     public FlowerIntake FlowerIntake;
     public Transfer Transfer;
-    private long shootTime = 400;
+    private long shootTime = 1500;
 
 
 
-    private final boolean redTeam = true;
+    private final boolean redTeam = false;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
     private final Pose start = poseFactory.of(56, 8, 90);
     private final Pose gardenIntake = poseFactory.of(8, 8, 270);
     private final Pose gardenIntakeControl1 = poseFactory.of(60.2001, 20.8639, 0);
@@ -86,7 +86,11 @@ public class AutoRed extends LinearOpMode {
 
 
     private Command spinUpFlywheel() {return instant(() -> {
-        FlyWheel.runAuto(1060);
+        FlyWheel.runAuto(1120);
+    });
+    }
+    private Command runTransfer(double power) {return instant(() -> {
+        Transfer.setPowerDirect(power);
     });
     }
 
@@ -106,7 +110,7 @@ public class AutoRed extends LinearOpMode {
         return sequential(
                 parallel(
                         instant(() -> Transfer.setPowerDirect(1)),
-                        intakeOn()
+                        intakeOn(true)
                 ),
 
                 waitMs(shootTime * 4),
@@ -119,9 +123,9 @@ public class AutoRed extends LinearOpMode {
     }
 
 
-    private Command intakeOn() {
+    private Command intakeOn( boolean forward) {
         return instant(() -> {
-            Intake.setPowerDirect(1);
+            Intake.setPowerDirect(forward ? 1:-1);
         });
     }
 
@@ -143,8 +147,11 @@ public class AutoRed extends LinearOpMode {
 
                 parallel(
                         follow(follower, gardenIntake()),
-                        intakeOn()
+                        intakeOn(true),
+                        runTransfer(0.1)
+
                 ),
+                waitMs(5000),
 
                 intakeOff(),
 
@@ -153,6 +160,13 @@ public class AutoRed extends LinearOpMode {
 
                 spinUpFlywheel(),
                 waitForFlywheelReady(),
+                intakeOn(false),
+                waitMs(25),
+                intakeOff(),
+                runTransfer(-0.25),
+                waitMs(25),
+                runTransfer(0),
+
                 shoot4Balls(),
                 stopFlyWheel(),
 
@@ -161,6 +175,7 @@ public class AutoRed extends LinearOpMode {
                 follow(follower, park()),
 
                 intakeOff()
+
         );
     }
 
@@ -169,7 +184,7 @@ public class AutoRed extends LinearOpMode {
     public void runOpMode() {
         this.Limelight = new Limelight(hardwareMap);
         this.FlyWheel = new FlyWheel(hardwareMap);
-        this.Turret = new Turret(hardwareMap);
+        //this.Turret = new Turret(hardwareMap);
         this.Intake = new Intake(hardwareMap);
         //this.FlowerIntake = new FlowerIntake(hardwareMap);
         this.Transfer = new Transfer (hardwareMap);
@@ -179,7 +194,7 @@ public class AutoRed extends LinearOpMode {
         follower.setPose(start);
         Scheduler.reset();
 
-        telemetry.addLine("Auto Red Full");
+        telemetry.addLine("Auto Blue Full");
         telemetry.addData("Start X", start.x());
         telemetry.addData("Start Y", start.y());
         telemetry.addData("Start Heading", start.heading());

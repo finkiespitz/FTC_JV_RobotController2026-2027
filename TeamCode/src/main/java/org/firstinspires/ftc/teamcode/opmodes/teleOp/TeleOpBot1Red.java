@@ -30,7 +30,6 @@ public class TeleOpBot1Red extends LinearOpMode {
 
              //update localization
              robot.Localization.update();
-             robot.Localization.correctHeadingWithVision(robot.Limelight, redTeam);
 
              //run Drivetrain Subsystem
              robot.driveTrain.run(gamepad1, robot.Localization.getHeadingRad(), robot.Limelight.getTx(redTeam), robot.Limelight.getTargetYaw(redTeam), robot.Localization.getY(), robot.Localization.getX(), redTeam,
@@ -44,7 +43,7 @@ public class TeleOpBot1Red extends LinearOpMode {
                      telemetry);
 
              //  Run FlyWheel Subsystem
-             robot.FlyWheel.run(gamepad1, gamepad2, robot.Limelight.getPose(redTeam), robot,
+             robot.FlyWheel.run(gamepad1, gamepad2, robot.Localization,
                      telemetry);
 
              // Run Flower Intake Subsystem

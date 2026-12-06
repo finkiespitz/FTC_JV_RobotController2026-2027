@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.common.subsystems;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.common.Robot;
+import org.firstinspires.ftc.teamcode.common.tuning.Localization;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -18,7 +19,7 @@ public class FlyWheel {
     private static double kp = 40;
     private static double kf = 15;
     private static int stepIndex = 0;
-    private final double[] stepSizes = {0.01, 0.1, 1, 10};
+    private final double[] stepSizes = {1, 10, 100};
     private final DcMotorEx flyWheel;
     private double flyWheelVelocity = 0;
    private boolean flyWheelOn = false;
@@ -36,25 +37,14 @@ public class FlyWheel {
 
     //Use the Gamepads
     public void run(Gamepad gamepad1, Gamepad gamepad2,
-                    double distanceFromHive, Robot robot, Telemetry telemetry) {
+                    Localization Localization, Telemetry telemetry) {
 
-        if(gamepad2.bWasPressed() && stepIndex < 3){
+        if(gamepad2.bWasPressed() && stepIndex < 2){
             stepIndex = stepIndex + 1;}
 
         if(gamepad2.xWasPressed() && stepIndex > 0){
             stepIndex = stepIndex -1;}
 
-        if (gamepad2.yWasPressed()) {
-            kp += stepSizes[stepIndex];}
-
-        if (gamepad2.aWasPressed()) {
-            kp -= stepSizes[stepIndex];}
-
-        if (gamepad2.dpadUpWasPressed()) {
-            kf +=stepSizes[stepIndex];}
-
-        if (gamepad2.dpadDownWasPressed()) {
-            kf -= stepSizes[stepIndex];}
 
         if (gamepad2.dpadRightWasPressed()) {
             tuningVelocity +=stepSizes[stepIndex];}
@@ -107,6 +97,7 @@ public class FlyWheel {
 
     // Bypasses gamepad
     public void runAuto(double velocity) {
+        flyWheelVelocity = velocity;
         flyWheel.setVelocity(velocity);
     }
     public void stop() {

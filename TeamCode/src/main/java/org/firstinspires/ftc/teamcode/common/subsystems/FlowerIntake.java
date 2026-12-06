@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class FlowerIntake {
     private final Servo servo;
+    private final double SERVO_FLOWER_INTAKE_OUT = 0.6;
     private boolean prevDPadUp;
 
 
@@ -20,7 +21,7 @@ public class FlowerIntake {
                      Telemetry telemetry) {
         if(gamepad2.dpad_up && !prevDPadUp) {
             if (servo.getPosition() == 0) {
-                servo.setPosition(10);
+                servo.setPosition(SERVO_FLOWER_INTAKE_OUT);
             } else {
                 servo.setPosition(0);}
 

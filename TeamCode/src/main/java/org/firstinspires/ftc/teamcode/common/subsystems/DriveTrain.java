@@ -29,15 +29,15 @@ public class DriveTrain {
     private final ElapsedTime pidTimer = new ElapsedTime();
     private double dt = 0.01;
 
-    public static double kpDrive = 0;
+    public static double kpDrive = 0.01;
     public static double kiDrive = 0;
     public static double kdDrive = 0;
 
-    public static double kpStrafe = 0;
+    public static double kpStrafe = 0.01;
     public static double kiStrafe = 0;
     public static double kdStrafe = 0;
 
-    public static double kpTwist = 0;
+    public static double kpTwist = 0.01;
     public static double kiTwist = 0;
     public static double kdTwist = 0;
 
@@ -48,7 +48,7 @@ public class DriveTrain {
         double error = hiveTargetHeading - heading;
         double twist = error * kpTwist;
 
-        return new double[]{twist};
+        return new double[]{- twist};
     }
 
 
@@ -90,7 +90,7 @@ public class DriveTrain {
         prevYError = yError;
         prevHeadingError = headingErrorDeg;
 
-        return new double[]{strafe, twist, drive};
+        return new double[]{-strafe, -twist, drive};
     }
 
 
@@ -190,6 +190,8 @@ public class DriveTrain {
         frontRight.setPower(speeds[1]);
         backLeft.setPower(speeds[2]);
         backRight.setPower(speeds[3]);
+
+        telemetry.addData("Kp Twist", kpTwist);
 
 
     }

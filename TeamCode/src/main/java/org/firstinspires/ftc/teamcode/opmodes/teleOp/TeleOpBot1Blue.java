@@ -3,6 +3,7 @@ import org.firstinspires.ftc.teamcode.common.Robot;
 import org.firstinspires.ftc.teamcode.common.tuning.Localization;
 
 import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.acmerobotics.dashboard.config.Config;
@@ -14,8 +15,8 @@ public class TeleOpBot1Blue extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-
         FtcDashboard dashboard = FtcDashboard.getInstance();
+        telemetry = new MultipleTelemetry(telemetry, dashboard.getTelemetry());
 
         // Instantiate the object-oriented master class
         Robot robot = new Robot(hardwareMap, telemetry, redTeam);
@@ -30,7 +31,6 @@ public class TeleOpBot1Blue extends LinearOpMode {
 
             //update localization
         robot.Localization.update();
-	    robot.Localization.correctHeadingWithVision(robot.Limelight, redTeam);
 
             //run Drivetrain Subsystem
         robot.driveTrain.run(gamepad1, robot.Localization.getHeadingRad(), robot.Limelight.getTx(redTeam), robot.Limelight.getTargetYaw(redTeam), robot.Localization.getY(), robot.Localization.getX(), redTeam,
@@ -43,7 +43,7 @@ public class TeleOpBot1Blue extends LinearOpMode {
                     telemetry);
 
             //  Run FlyWheel Subsystem
-            robot.FlyWheel.run(gamepad1, gamepad2, robot.Limelight.getPose(redTeam), robot,
+            robot.FlyWheel.run(gamepad1, gamepad2, robot.Localization,
                     telemetry);
 
             // Run Flower Intake Subsystem

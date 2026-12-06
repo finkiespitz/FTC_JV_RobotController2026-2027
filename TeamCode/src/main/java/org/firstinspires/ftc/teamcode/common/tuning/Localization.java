@@ -61,7 +61,6 @@ public class Localization {
 
     public void update() {
         pinpoint.update();
-        correctHeadingWithVision(localLimelight, redTeam);
 
         Pose2D pose = pinpoint.getPosition();
         x = pose.getX(DistanceUnit.INCH);
@@ -73,44 +72,6 @@ public class Localization {
         telemetry.addData("Heading (deg)", headingDeg);
     }
 
-    public void correctHeadingWithVision(Limelight limelight, boolean redTeam) {
-
-        LLResult result = limelight.limelight.getLatestResult();
-
-        if (result == null || !result.isValid()) {
-            return;
-        }
-
-        if (result.getBotpose() == null) {
-            return;
-        }
-
-        List<LLResultTypes.FiducialResult> aprilTags =
-                result.getFiducialResults();
-
-        // Make sure at least one AprilTag was detected
-        if (aprilTags == null || aprilTags.isEmpty()) {
-            return;
-        }
-
-        LLResultTypes.FiducialResult targetTag = aprilTags.get(0);
-
-        int tagId = targetTag.getFiducialId();
-
-        double visionHeadingRad;
-
-        if (tagId > 33 && tagId < 42) {
-            visionHeadingRad =
-                    result.getBotpose().getOrientation().getYaw(AngleUnit.RADIANS)
-                            + Math.toRadians(90);
-        } else {
-            visionHeadingRad =
-                    result.getBotpose().getOrientation().getYaw(AngleUnit.RADIANS)
-                            - Math.toRadians(90);
-        }
-
-        pinpoint.setHeading(visionHeadingRad, AngleUnit.RADIANS);
-    }
 
     public double getX() {
         return pinpoint.getPosition().getX(DistanceUnit.INCH);
