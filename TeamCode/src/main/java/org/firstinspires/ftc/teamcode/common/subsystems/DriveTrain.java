@@ -45,7 +45,7 @@ public class DriveTrain {
 
 
     public double[] hiveLineUpValues(double hiveTargetHeading, double heading) {
-        double error = hiveTargetHeading - heading;
+        double error = hiveTargetHeading + heading;
         double twist = error * kpTwist;
 
         return new double[]{- twist};

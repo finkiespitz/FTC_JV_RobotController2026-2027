@@ -28,8 +28,8 @@ import org.firstinspires.ftc.teamcode.common.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.common.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.common.tuning.Localization;
 
-@Autonomous(name = "Auto1 Blue1", group = "Autonomous")
-public class Auto1 extends LinearOpMode {
+@Autonomous(name = "Auto1 Red", group = "Autonomous")
+public class RedAuto1 extends LinearOpMode {
     private Localization Localization;
     private Follower follower;
     public Turret Turret;
@@ -42,25 +42,25 @@ public class Auto1 extends LinearOpMode {
 
 
 
-    private final boolean redTeam = false;
+    private final boolean redTeam = true;
 
     private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose gardenIntake = poseFactory.of(8, 8, 270);
-    private final Pose gardenIntakeControl1 = poseFactory.of(60.2001, 20.8639, 0);
-    private final Pose gardenIntakeControl2 = poseFactory.of(40.8954, 72.1897, 0);
-    private final Pose shoot2 = poseFactory.of(60, 133, 270);
-    private final Pose shoot2Control1 = poseFactory.of(33.6528, 47.5302, 0);
-    private final Pose shoot2Control2 = poseFactory.of(1.4226, 126.9303, 0);
-    private final Pose shoot2Control3 = poseFactory.of(60.0322, 106.5034, 0);
-    private final Pose shoot2Segment1Heading = poseFactory.of(60, 133, 270);
-    private final Pose shoot2Segment2Start = poseFactory.of(60, 133, 270);
-    private final Pose shoot2Segment2End = poseFactory.of(60, 133, 0);
-    private final Pose shoot2Segment3Start = poseFactory.of(60, 133, 0);
-    private final Pose shoot2Segment3End = poseFactory.of(60, 133, 270);
-    private final Pose parkStart = poseFactory.of(60, 133, 270);
-    private final Pose park = poseFactory.of(15.7594, 119.9135, 0);
-    private final Pose parkControl1 = poseFactory.of(62.6887, 104.738, 0);
+    private final Pose start = poseFactory.of(56, 8, 270);
+    private final Pose gardenIntake = poseFactory.of(8, 8, 90);
+    private final Pose gardenIntakeControl1 = poseFactory.of(60.2001, 20.8639, 180);
+    private final Pose gardenIntakeControl2 = poseFactory.of(40.8954, 72.1897, 180);
+    private final Pose shoot2 = poseFactory.of(60, 133, 90);
+    private final Pose shoot2Control1 = poseFactory.of(33.6528, 47.5302, 180);
+    private final Pose shoot2Control2 = poseFactory.of(1.4226, 126.9303, 180);
+    private final Pose shoot2Control3 = poseFactory.of(60.0322, 106.5034, 180);
+    private final Pose shoot2Segment1Heading = poseFactory.of(60, 133, 90);
+    private final Pose shoot2Segment2Start = poseFactory.of(60, 133, 90);
+    private final Pose shoot2Segment2End = poseFactory.of(60, 133, 180);
+    private final Pose shoot2Segment3Start = poseFactory.of(60, 133, 180);
+    private final Pose shoot2Segment3End = poseFactory.of(60, 133, 90);
+    private final Pose parkStart = poseFactory.of(60, 133, 90);
+    private final Pose park = poseFactory.of(15.7594, 119.9135, 180);
+    private final Pose parkControl1 = poseFactory.of(62.6887, 104.738, 180);
 
     public Path gardenIntake() {return Paths.curve(start, gardenIntakeControl1, gardenIntakeControl2, gardenIntake).linear(start, gardenIntake);}
 
